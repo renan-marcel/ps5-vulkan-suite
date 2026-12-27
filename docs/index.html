@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PS5 Vulkan &amp; SDK Suite — Architecture, Samples &amp; Firmware Matrix</title>
+  <meta name="description" id="meta-desc" content="Complete open-source PlayStation 5 Vulkan 1.4, Mesa RADV, and C/C++/Rust PS5_PayloadSDK homebrew development stack (FW 1.00–14.42)." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">PS5 <strong>Vulkan &amp; SDK Suite</strong></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#diagrams" data-i18n="navDiagrams">Diagrams</a>
+        <a href="#prompts" data-i18n="navExamples">Examples</a>
+        <a href="#quickstart" data-i18n="navQuickstart">Quick Start</a>
+        <a href="#firmwares" data-i18n="navFirmwares">Firmwares</a>
+        <a href="#catalogo" data-i18n="navCatalog">Stack &amp; Modules</a>
+        <a href="#padroes" data-i18n="navStandards">Standards</a>
+        <a href="https://renan-marcel.github.io/ps5-mcp-suite/" target="_blank" rel="noopener" data-i18n="navMcpSuite">MCP Suite</a>
+        <label class="lang-picker" for="lang-select">
+          <span class="sr-only" data-i18n="langLabel">Language</span>
+          <span class="lang-globe" aria-hidden="true">🌐</span>
+          <select id="lang-select" aria-label="Language"></select>
+        </label>
+        <a class="nav-cta" href="https://github.com/renan-marcel/ps5-vulkan-suite" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span data-i18n="heroPill">Vulkan 1.4 (Mesa RADV) + C/C++/Rust PS5_PayloadSDK + 51+ 4K Samples</span>
+        </div>
+        <h1 data-i18n="heroTitle">Build native 4K 120Hz Vulkan &amp; Rust titles for PlayStation 5.</h1>
+        <p class="hero-lead">
+          <span data-i18n="heroLeadPrefix">An integrated open-source graphics and homebrew stack uniting </span><a href="https://github.com/renan-marcel/PS5_PayloadSDK" target="_blank" rel="noopener">PS5_PayloadSDK</a>, <a href="https://github.com/renan-marcel/PS5_Vulkan" target="_blank" rel="noopener">PS5_Vulkan</a><span data-i18n="heroLeadMid"> (RADV Vulkan 1.4 &amp; ps5vk), and </span><a href="https://github.com/renan-marcel/PS5_VulkanTemplate" target="_blank" rel="noopener">PS5_VulkanTemplate</a><span data-i18n="heroLeadSuffix"> — proven on real PS5 hardware up to firmware 14.42.</span>
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#quickstart" data-i18n="ctaQuickstart">Create Your First PS5 Title</a>
+          <a class="btn btn-secondary" href="#diagrams" data-i18n="navDiagrams">Diagrams</a>
+          <a class="btn btn-secondary" href="#firmwares" data-i18n="ctaLatest">
+            FW 1.00–14.42 · 1.56M CTS Pass (0 Fail)
+          </a>
+        </div>
+
+        <div class="stats-grid" id="stats-grid" aria-live="polite">
+          <div class="stat-card">
+            <span class="stat-value" id="stat-repos">3</span>
+            <span class="stat-label" data-i18n="statRepos">Core Repositories</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">51+</span>
+            <span class="stat-label" data-i18n="statSamples">4K Hardware Samples</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">1.56M</span>
+            <span class="stat-label" data-i18n="statCts">Vulkan 1.4 CTS Pass (0 Fail)</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">1.00–14.42</span>
+            <span class="stat-label" data-i18n="statFw">Supported Firmwares</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="loop">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="stackTitle">Three Interlocking Layers — From Kernel to 4K Ray Tracing</h2>
+          <p data-i18n="stackLead">
+            Every layer has a strict responsibility: platform contracts stay in the SDK, GPU submission lives in Mesa/RADV, and title lifecycle, samples, and UI kits ship ready to copy.
+          </p>
+        </div>
+
+        <div class="loop-grid">
+          <article class="loop-node">
+            <span class="loop-step" data-i18n="layer1Step">01 · SDK &amp; PLATFORM</span>
+            <h3>PS5_PayloadSDK</h3>
+            <p data-i18n="layer1Desc">C/C++/Rust no_std SDK with dynamic .sprx CRT (FW 1.00–14.42), 8-thread direct-memory heap, AGC/VideoOut/Mic bridges, 25 Rust examples, and 195-step test suite.</p>
+          </article>
+          <article class="loop-node">
+            <span class="loop-step" data-i18n="layer2Step">02 · VULKAN DRIVER</span>
+            <h3>PS5_Vulkan</h3>
+            <p data-i18n="layer2Desc">Mesa 26.2.0 RADV (Vulkan 1.4 + ACO + NIR + HDR10 VideoOut WSI) and ps5vk (Vulkan 1.1) — 1,569,390 Khronos CTS passes with 0 failures and Rust Reference 1.0.0.</p>
+          </article>
+          <article class="loop-node">
+            <span class="loop-step" data-i18n="layer3Step">03 · TEMPLATES &amp; UI</span>
+            <h3>PS5_VulkanTemplate</h3>
+            <p data-i18n="layer3Desc">One-command title generator (new-title.py), 51+ C++ &amp; Rust 4K samples (Mesh Shaders, Ray &amp; Path Tracing, Benchmarks), 21 UI designs, 30 themes, and 4 agent skills.</p>
+          </article>
+          <article class="loop-node">
+            <span class="loop-step" data-i18n="layer4Step">04 · AI AUTOMATION</span>
+            <h3>PS5 MCP Suite</h3>
+            <p data-i18n="layer4Desc">Optional companion ecosystem: launch titles, capture 4K frames, run SSIM visual diffs, stream klog crashes, and profile frame-time directly from Claude or Codex.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="diagrams">
+      <div class="container">
+        <div class="section-head catalog-head">
+          <div>
+            <h2 data-i18n="diagTitle">Graphics Stack Architecture &amp; Pipeline Diagrams</h2>
+            <p data-i18n="diagLead">
+              See how C++ and Rust titles travel from vkCmdDraw through Mesa RADV/ACO, the PS5 winsys, and libps5platform down to AMD RDNA2 hardware and 4K 120Hz VideoOut.
+            </p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Diagram view">
+            <button class="diag-tab active" data-diag="topology" data-i18n="diagTabTopology" role="tab" aria-selected="true">Stack Topology</button>
+            <button class="diag-tab" data-diag="sequences" data-i18n="diagTabSequences" role="tab" aria-selected="false">Build &amp; Frame Flows</button>
+          </div>
+        </div>
+
+        <div class="diagram-panel" id="diag-topology-panel">
+          <div class="arch-stage">
+            <svg class="arch-svg" viewBox="0 0 1060 560" role="img" aria-label="PS5 Vulkan & SDK Suite 4-Layer Architecture">
+              <defs>
+                <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb923c" />
+                </marker>
+                <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80" />
+                </marker>
+                <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+                </marker>
+              </defs>
+
+              <!-- Tier 1: PS5_VulkanTemplate -->
+              <rect x="20" y="14" width="1020" height="96" rx="14" class="svg-tier svg-tier-ai" />
+              <text x="38" y="36" class="svg-tier-label" id="svg-lbl-l1">LAYER 3 · APPLICATION, TEMPLATES &amp; UI — PS5_VulkanTemplate (rust-v1.5.1)</text>
+              <g>
+                <rect x="38" y="48" width="232" height="46" rx="9" class="svg-box-ai" />
+                <text x="154" y="68" text-anchor="middle" class="svg-box-title">Title Generator (new-title.py)</text>
+                <text x="154" y="84" text-anchor="middle" class="svg-box-sub">C++ &amp; Rust PPSAxxxxx · build/deploy/run</text>
+
+                <rect x="284" y="48" width="240" height="46" rx="9" class="svg-box-ai" />
+                <text x="404" y="68" text-anchor="middle" class="svg-box-title">51+ 4K Vulkan Samples</text>
+                <text x="404" y="84" text-anchor="middle" class="svg-box-sub">16 Core · 15 Adv · 12 RT/PT · 8 HW Bench</text>
+
+                <rect x="538" y="48" width="234" height="46" rx="9" class="svg-box-ai" />
+                <text x="655" y="68" text-anchor="middle" class="svg-box-title">PS5_VKHomebrewUI</text>
+                <text x="655" y="84" text-anchor="middle" class="svg-box-sub">21 Designs · 30 Themes · 99 Widgets</text>
+
+                <rect x="786" y="48" width="236" height="46" rx="9" class="svg-box-ai" />
+                <text x="904" y="68" text-anchor="middle" class="svg-box-title">4 AI Agent Skills + Tests</text>
+                <text x="904" y="84" text-anchor="middle" class="svg-box-sub">42/42 C++ @119.9fps · 257 Rust runs</text>
+              </g>
+
+              <!-- Flow Tier 1 -> Tier 2 -->
+              <path d="M 320 110 L 320 146" class="svg-flow svg-flow-cyan" marker-end="url(#arrCyan)" />
+              <text x="332" y="134" class="svg-edge-label">Vulkan 1.4 / 1.1 C &amp; Rust API (vkCmdDraw, RayQuery, Mesh, VK_KHR_display)</text>
+              <path d="M 780 110 L 780 146" class="svg-flow svg-flow-cyan" marker-end="url(#arrCyan)" />
+
+              <!-- Tier 2: PS5_Vulkan -->
+              <rect x="20" y="148" width="1020" height="106" rx="14" class="svg-tier svg-tier-host" />
+              <text x="38" y="170" class="svg-tier-label" id="svg-lbl-l2">LAYER 2 · NATIVE VULKAN DRIVERS — PS5_Vulkan (Mesa 26.2.0 RADV + ps5vk)</text>
+              <g>
+                <rect x="38" y="184" width="242" height="54" rx="9" class="svg-box-ps5" />
+                <text x="159" y="206" text-anchor="middle" class="svg-box-title">RADV + ACO + NIR (Vulkan 1.4)</text>
+                <text x="159" y="224" text-anchor="middle" class="svg-box-sub">1,569,390 CTS Pass · 0 Fail · Mesh &amp; RT</text>
+
+                <rect x="294" y="184" width="232" height="54" rx="9" class="svg-box-ps5" />
+                <text x="410" y="206" text-anchor="middle" class="svg-box-title">PS5 Winsys &amp; Shader Cache</text>
+                <text x="410" y="224" text-anchor="middle" class="svg-box-sub">CLFLUSHOPT · Kick Thread · Exclusive DB</text>
+
+                <rect x="540" y="184" width="232" height="54" rx="9" class="svg-box-ps5" />
+                <text x="656" y="206" text-anchor="middle" class="svg-box-title">VideoOut WSI (HDR10 / 120Hz)</text>
+                <text x="656" y="224" text-anchor="middle" class="svg-box-sub">VK_KHR_display · 4K Flip @ vblank</text>
+
+                <rect x="786" y="184" width="236" height="54" rx="9" class="svg-box-ps5" />
+                <text x="904" y="206" text-anchor="middle" class="svg-box-title">ps5vk (1.1) &amp; Rust Ref 1.0.0</text>
+                <text x="904" y="224" text-anchor="middle" class="svg-box-sub">256/256 Batch · 3,000-Frame Stress</text>
+              </g>
+
+              <!-- Flow Tier 2 -> Tier 3 -->
+              <path d="M 260 254 L 260 288" class="svg-flow svg-flow-green" marker-end="url(#arrGreen)" />
+              <text x="272" y="276" class="svg-edge-label svg-edge-green">libps5platform.a · Direct-Memory Heap · AGC / VideoOut / Dynamic .sprx</text>
+              <path d="M 800 254 L 800 288" class="svg-flow svg-flow-green" marker-end="url(#arrGreen)" />
+
+              <!-- Tier 3: PS5_PayloadSDK -->
+              <rect x="20" y="290" width="1020" height="122" rx="14" class="svg-tier svg-tier-ps5" />
+              <text x="38" y="312" class="svg-tier-label svg-tier-label-green" id="svg-lbl-l3">LAYER 1 · SDK &amp; PLATFORM RUNTIME — PS5_PayloadSDK (v1.7.2 / v1.7.3 · FW 1.00–14.42)</text>
+              <g>
+                <rect x="38" y="324" width="234" height="72" rx="8" class="svg-box-ps5" />
+                <text x="155" y="346" text-anchor="middle" class="svg-box-title">Platform Layer (libps5platform)</text>
+                <text x="155" y="364" text-anchor="middle" class="svg-box-sub">8-Thread Direct-Mem Heap (dlmalloc)</text>
+                <text x="155" y="380" text-anchor="middle" class="svg-box-sub">libc · JIT exec/shm · klog · Mic</text>
+
+                <rect x="286" y="324" width="238" height="72" rx="8" class="svg-box-ps5" />
+                <text x="405" y="346" text-anchor="middle" class="svg-box-title">Rust no_std Workspace</text>
+                <text x="405" y="364" text-anchor="middle" class="svg-box-sub">ps5-platform · ps5-sys · 25 Samples</text>
+                <text x="405" y="380" text-anchor="middle" class="svg-box-sub">195-Step Test Suite (PPSA99516)</text>
+
+                <rect x="538" y="324" width="234" height="72" rx="8" class="svg-box-ps5" />
+                <text x="655" y="346" text-anchor="middle" class="svg-box-title">CRT &amp; Dynamic .sprx RTLD</text>
+                <text x="655" y="364" text-anchor="middle" class="svg-box-sub">crt/kernel.c (FW 1.00–14.42 offsets)</text>
+                <text x="655" y="380" text-anchor="middle" class="svg-box-sub">prospero-clang · Zero Sony Binaries</text>
+
+                <rect x="786" y="324" width="236" height="72" rx="8" class="svg-box-ps5" />
+                <text x="904" y="346" text-anchor="middle" class="svg-box-title">Console Bridges &amp; Probes</text>
+                <text x="904" y="364" text-anchor="middle" class="svg-box-sub">agc.h · videoout.h · microphone.h</text>
+                <text x="904" y="380" text-anchor="middle" class="svg-box-sub">ps5_memory_info_query · PROBE.md</text>
+              </g>
+
+              <!-- Flow Tier 3 -> Tier 4 -->
+              <path d="M 155 412 L 155 446" class="svg-flow svg-flow-amber" marker-end="url(#arrAmber)" />
+              <path d="M 405 412 L 405 446" class="svg-flow svg-flow-amber" marker-end="url(#arrAmber)" />
+              <path d="M 655 412 L 655 446" class="svg-flow svg-flow-amber" marker-end="url(#arrAmber)" />
+              <path d="M 904 412 L 904 446" class="svg-flow svg-flow-amber" marker-end="url(#arrAmber)" />
+
+              <!-- Tier 4: PS5 Hardware -->
+              <rect x="20" y="448" width="1020" height="96" rx="14" class="svg-tier svg-tier-kernel" />
+              <text x="38" y="470" class="svg-tier-label svg-tier-label-amber" id="svg-lbl-l4">PS5 HARDWARE &amp; PROSPERO KERNEL · REAL HARDWARE GUARANTEES</text>
+              <g>
+                <rect x="38" y="484" width="234" height="44" rx="8" class="svg-box-kernel" />
+                <text x="155" y="502" text-anchor="middle" class="svg-box-title">AMD RDNA2 GPU (AGC)</text>
+                <text x="155" y="518" text-anchor="middle" class="svg-box-sub">sceAgcDriverSubmitDcb · RT + Compute</text>
+
+                <rect x="286" y="484" width="238" height="44" rx="8" class="svg-box-kernel" />
+                <text x="405" y="502" text-anchor="middle" class="svg-box-title">Direct &amp; Flexible Memory</text>
+                <text x="405" y="518" text-anchor="middle" class="svg-box-sub">Unified GDDR6 · GPU + JIT Allocations</text>
+
+                <rect x="538" y="484" width="234" height="44" rx="8" class="svg-box-kernel" />
+                <text x="655" y="502" text-anchor="middle" class="svg-box-title">VideoOut &amp; Audio</text>
+                <text x="655" y="518" text-anchor="middle" class="svg-box-sub">3840×2160 @ 60/120Hz · HDR10 · AudioIn</text>
+
+                <rect x="786" y="484" width="236" height="44" rx="8" class="svg-box-kernel" />
+                <text x="904" y="502" text-anchor="middle" class="svg-box-title">Orbis / Prospero OS</text>
+                <text x="904" y="518" text-anchor="middle" class="svg-box-sub">FW 1.00–14.42 · DualSense · ShadowMount+</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="invariant-strip">
+            <span class="inv-pill" data-i18n="diagInvCts">Khronos Vulkan 1.4 CTS → 1,569,390 Pass / 0 Fail</span>
+            <span class="inv-pill" data-i18n="diagInvHeap">Direct Memory → 8-Thread Arena Heap (Zero Lock Stall)</span>
+            <span class="inv-pill" data-i18n="diagInvSamples">4K Samples → 42/42 C++ @119.9fps · 257 Rust Runs</span>
+            <span class="inv-pill" data-i18n="diagInvClean">Clean Room → Exported Symbols Only · Zero Sony SDK</span>
+          </div>
+        </div>
+
+        <div class="diagram-panel hidden" id="diag-sequences-panel">
+          <div class="seq-tabs" id="seq-tabs" role="tablist" aria-label="Workflow sequences"></div>
+          <div class="seq-stage" id="seq-stage"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="prompts">
+      <div class="container">
+        <div class="section-head catalog-head">
+          <div>
+            <h2 data-i18n="examplesTitle">Usage Examples &amp; Workflow Playbooks</h2>
+            <p data-i18n="examplesLead">
+              Copy-ready recipes covering title generation, Rust Vulkan 4K builds, RADV driver benchmarking, SDK hardware suites, and AI-assisted testing with the PS5 MCP Suite.
+            </p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter playbooks">
+            <button class="prompt-filter-btn active" data-pfilter="all" data-i18n="exFilterAll" role="tab" aria-selected="true">All Recipes</button>
+            <button class="prompt-filter-btn" data-pfilter="title" data-i18n="exFilterTitle" role="tab" aria-selected="false">New Title &amp; UI</button>
+            <button class="prompt-filter-btn" data-pfilter="rust" data-i18n="exFilterRust" role="tab" aria-selected="false">Rust &amp; Ray Tracing</button>
+            <button class="prompt-filter-btn" data-pfilter="driver" data-i18n="exFilterDriver" role="tab" aria-selected="false">Driver &amp; CTS</button>
+            <button class="prompt-filter-btn" data-pfilter="ai" data-i18n="exFilterAi" role="tab" aria-selected="false">AI Agent + MCP</button>
+          </div>
+        </div>
+
+        <div class="playbooks-grid" id="playbooks-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="quickstart">
+      <div class="container">
+        <div class="section-head catalog-head">
+          <div>
+            <h2 data-i18n="qsTitle">Quick Start — Build &amp; Deploy to PS5</h2>
+            <p data-i18n="qsLead">
+              Choose your entry point: scaffold a new Vulkan title in one command, build the 51-sample Rust title, install the C/Rust SDK, or compile RADV from source.
+            </p>
+          </div>
+          <div class="filter-bar" id="qs-tabs" role="tablist" aria-label="Quick start tabs"></div>
+        </div>
+
+        <div class="terminal-window" id="qs-window">
+          <div class="terminal-bar">
+            <div class="terminal-dots" aria-hidden="true">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <span class="terminal-title" id="qs-title">Create New Title</span>
+            <button type="button" class="copy-btn" id="qs-copy-btn" data-i18n="qsCopyCode">Copy snippet</button>
+          </div>
+          <p class="terminal-note" id="qs-note"></p>
+          <pre class="terminal-pre"><code id="qs-code"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="firmwares">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="fwTitle">Firmware &amp; Hardware Compatibility</h2>
+          <p data-i18n="fwLead">
+            PS5_PayloadSDK ships verified CRT kernel offsets across all 75 PS5 firmware point releases from 1.00 to 14.42; native titles run through ShadowMountPlus / homebrew loaders.
+          </p>
+        </div>
+
+        <div class="fw-summary-grid">
+          <article class="fw-summary-card">
+            <span class="fw-range">1.00 – 14.42</span>
+            <h3 data-i18n="fwCardSdkTitle">PS5_PayloadSDK (CRT &amp; Rust)</h3>
+            <p data-i18n="fwCardSdkSub">All 75 builds in crt/kernel.c (v1.7.2/v1.7.3 added FW 14.20–14.42).</p>
+          </article>
+          <article class="fw-summary-card">
+            <span class="fw-range">Vulkan 1.4 / 1.1</span>
+            <h3 data-i18n="fwCardVkTitle">PS5_Vulkan (RADV &amp; ps5vk)</h3>
+            <p data-i18n="fwCardVkSub">Calls exported AGC &amp; VideoOut symbols only; 1.56M CTS pass on console.</p>
+          </article>
+          <article class="fw-summary-card">
+            <span class="fw-range">3840×2160 · 120Hz</span>
+            <h3 data-i18n="fwCardTplTitle">PS5_VulkanTemplate</h3>
+            <p data-i18n="fwCardTplSub">42/42 C++ @119.9 fps + 257 Rust runs verified on PS5 Fat FW 13.60.</p>
+          </article>
+          <article class="fw-summary-card">
+            <span class="fw-range">Linux Host CI</span>
+            <h3 data-i18n="fwCardHostTitle">Lavapipe &amp; PC Reference</h3>
+            <p data-i18n="fwCardHostSub">Build &amp; verify Rust examples and frame references on Linux without a PS5.</p>
+          </article>
+        </div>
+
+        <div class="fw-table-wrap">
+          <table class="fw-table">
+            <thead>
+              <tr>
+                <th data-i18n="fwColFamily">Family</th>
+                <th data-i18n="fwColVersions">Supported Point Releases</th>
+                <th data-i18n="fwColSdk">PS5_PayloadSDK</th>
+                <th data-i18n="fwColVulkan">PS5_Vulkan (RADV/ps5vk)</th>
+                <th data-i18n="fwColTemplate">PS5_VulkanTemplate</th>
+              </tr>
+            </thead>
+            <tbody id="fw-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="fw-note" role="note">
+          <strong data-i18n="fwNoteTitle">Hardware Validation &amp; FW 14.xx Note:</strong>
+          <span data-i18n="fwNoteBody">PS5_PayloadSDK v1.7.2/v1.7.3 includes CRT kernel offsets through FW 14.42. Full 195-step SDK suite (PPSA99516), 257 Rust Vulkan Template runs, and Rust Reference 1.0.0 were hardware-verified on PS5 Fat FW 13.60. Native titles require a homebrew title enabler (e.g. etaHEN + ShadowMountPlus) on the target firmware.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalogo">
+      <div class="container">
+        <div class="section-head catalog-head">
+          <div>
+            <h2 data-i18n="catalogTitle">Repositories &amp; Suite Modules</h2>
+            <p data-i18n="catalogLead">Explore the 3 core repositories and their flagship C++, Rust, Vulkan, and UI deliverables.</p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter modules">
+            <button class="filter-btn active" data-filter="all" data-i18n="filterAll" role="tab" aria-selected="true">All</button>
+            <button class="filter-btn" data-filter="sdk" data-i18n="filterSdk" role="tab" aria-selected="false">PayloadSDK</button>
+            <button class="filter-btn" data-filter="driver" data-i18n="filterDriver" role="tab" aria-selected="false">PS5_Vulkan</button>
+            <button class="filter-btn" data-filter="template" data-i18n="filterTemplate" role="tab" aria-selected="false">VulkanTemplate</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="cards-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="padroes">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="standardsTitle">Engineering Principles</h2>
+          <p data-i18n="standardsLead">Strict technical rules shared across PS5_PayloadSDK, PS5_Vulkan, and PS5_VulkanTemplate.</p>
+        </div>
+
+        <div class="principles-grid">
+          <div class="principle-card">
+            <h3 data-i18n="std1Title">Hardware-Probed Contracts</h3>
+            <p data-i18n="std1Desc">Every claim about direct memory, AGC, VideoOut, and libc is backed by console probe runs (PROBE.md, 195-step SDK suite, and Khronos CTS) rather than guesswork.</p>
+          </div>
+          <div class="principle-card">
+            <h3 data-i18n="std2Title">Exported Symbols Only</h3>
+            <p data-i18n="std2Desc">Zero proprietary Sony SDK, firmware dumps, or keys. Dynamic .sprx linking and clean-room Mesa/RADV keep every build reproducible and open-source.</p>
+          </div>
+          <div class="principle-card">
+            <h3 data-i18n="std3Title">Direct-Memory Multi-Arena Heap</h3>
+            <p data-i18n="std3Desc">Up to 8 per-thread dlmalloc arenas in PS5 direct memory eliminate heap lock contention during parallel RADV shader compilation and asset loading.</p>
+          </div>
+          <div class="principle-card">
+            <h3 data-i18n="std4Title">Pixel-Verified CI &amp; AI Ready</h3>
+            <p>
+              <span data-i18n="std4DescPrefix">Console frames are verified against host PC drivers (ANV / Lavapipe) with klog checks — and pair directly with the </span><a href="https://renan-marcel.github.io/ps5-mcp-suite/" target="_blank" rel="noopener">PS5 MCP Suite</a><span data-i18n="std4DescSuffix"> for autonomous agent testing.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <span data-i18n="footerPrefix">Maintained by </span><a href="https://github.com/renan-marcel" target="_blank" rel="noopener">@renan-marcel</a><span data-i18n="footerMid"> · Built on upstream work by Mihawk-99, ps5-payload-dev, Mesa/RADV &amp; Sascha Willems · </span><strong>GPL-3.0 / MIT</strong>
+      </p>
+      <p class="footer-note" id="footer-updated"></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

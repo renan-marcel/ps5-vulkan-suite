@@ -1,0 +1,399 @@
+{
+  "suiteName": "PS5 Vulkan & SDK Suite",
+  "owner": "renan-marcel",
+  "updatedAt": "2026-12",
+  "firmwareMatrix": [
+    {
+      "family": "1.xx",
+      "versions": "1.00, 1.01, 1.02, 1.05, 1.10, 1.11, 1.12, 1.13, 1.14",
+      "sdk": "full",
+      "sdkNote": "CRT + Rust",
+      "vulkan": "partial",
+      "vulkanNote": "Needs title enabler",
+      "template": "partial",
+      "templateNote": "Needs title enabler"
+    },
+    {
+      "family": "2.xx",
+      "versions": "2.00, 2.20, 2.25, 2.26, 2.30, 2.50, 2.70",
+      "sdk": "full",
+      "sdkNote": "CRT + Rust",
+      "vulkan": "partial",
+      "vulkanNote": "Needs title enabler",
+      "template": "partial",
+      "templateNote": "Needs title enabler"
+    },
+    {
+      "family": "3.xx",
+      "versions": "3.00, 3.10, 3.20, 3.21",
+      "sdk": "full",
+      "sdkNote": "CRT + Rust",
+      "vulkan": "full",
+      "vulkanNote": "RADV 1.4 / ps5vk",
+      "template": "full",
+      "templateNote": "C++ & Rust"
+    },
+    {
+      "family": "4.xx",
+      "versions": "4.00, 4.02, 4.03, 4.50, 4.51",
+      "sdk": "full",
+      "sdkNote": "CRT + Rust",
+      "vulkan": "full",
+      "vulkanNote": "RADV 1.4 / ps5vk",
+      "template": "full",
+      "templateNote": "C++ & Rust"
+    },
+    {
+      "family": "5.xx",
+      "versions": "5.00, 5.02, 5.10, 5.50",
+      "sdk": "full",
+      "sdkNote": "CRT + Rust",
+      "vulkan": "full",
+      "vulkanNote": "RADV 1.4 / ps5vk",
+      "template": "full",
+      "templateNote": "C++ & Rust"
+    },
+    {
+      "family": "6.xx",
+      "versions": "6.00, 6.02, 6.50",
+      "sdk": "full",
+      "sdkNote": "CRT + Rust",
+      "vulkan": "full",
+      "vulkanNote": "RADV 1.4 / ps5vk",
+      "template": "full",
+      "templateNote": "C++ & Rust"
+    },
+    {
+      "family": "7.xx",
+      "versions": "7.00, 7.01, 7.20, 7.40, 7.60, 7.61",
+      "sdk": "full",
+      "sdkNote": "CRT + Rust",
+      "vulkan": "full",
+      "vulkanNote": "RADV 1.4 / ps5vk",
+      "template": "full",
+      "templateNote": "C++ & Rust"
+    },
+    {
+      "family": "8.xx",
+      "versions": "8.00, 8.20, 8.40, 8.60",
+      "sdk": "full",
+      "sdkNote": "CRT + Rust",
+      "vulkan": "full",
+      "vulkanNote": "RADV 1.4 / ps5vk",
+      "template": "full",
+      "templateNote": "C++ & Rust"
+    },
+    {
+      "family": "9.xx",
+      "versions": "9.00, 9.05, 9.20, 9.40, 9.60",
+      "sdk": "full",
+      "sdkNote": "CRT + Rust",
+      "vulkan": "full",
+      "vulkanNote": "RADV 1.4 / ps5vk",
+      "template": "full",
+      "templateNote": "C++ & Rust"
+    },
+    {
+      "family": "10.xx",
+      "versions": "10.00, 10.01, 10.20, 10.40, 10.60",
+      "sdk": "full",
+      "sdkNote": "CRT + Rust",
+      "vulkan": "full",
+      "vulkanNote": "RADV 1.4 / ps5vk",
+      "template": "full",
+      "templateNote": "C++ & Rust"
+    },
+    {
+      "family": "11.xx",
+      "versions": "11.00, 11.20, 11.40, 11.60",
+      "sdk": "full",
+      "sdkNote": "CRT + Rust",
+      "vulkan": "full",
+      "vulkanNote": "RADV 1.4 / ps5vk",
+      "template": "full",
+      "templateNote": "C++ & Rust"
+    },
+    {
+      "family": "12.xx",
+      "versions": "12.00, 12.02, 12.20, 12.40, 12.60, 12.70",
+      "sdk": "full",
+      "sdkNote": "CRT + Rust",
+      "vulkan": "full",
+      "vulkanNote": "RADV 1.4 / ps5vk",
+      "template": "full",
+      "templateNote": "C++ & Rust"
+    },
+    {
+      "family": "13.xx",
+      "versions": "13.00, 13.20, 13.40, 13.42, 13.60",
+      "sdk": "verified",
+      "sdkNote": "195/195 on 13.60",
+      "vulkan": "verified",
+      "vulkanNote": "CTS + Rust 1.0.0",
+      "template": "verified",
+      "templateNote": "257 runs @ 4K",
+      "highlight": true,
+      "badge": "HW VERIFIED"
+    },
+    {
+      "family": "14.xx",
+      "versions": "14.00, 14.10, 14.20, 14.22, 14.23, 14.40, 14.42",
+      "sdk": "full",
+      "sdkNote": "v1.7.2/v1.7.3 CRT",
+      "vulkan": "full",
+      "vulkanNote": "Exported AGC/WSI",
+      "template": "full",
+      "templateNote": "ShadowMount+",
+      "highlight": true,
+      "badge": "NEW"
+    }
+  ],
+  "modules": [
+    {
+      "id": "sdk-platform",
+      "group": "sdk",
+      "name": "PS5_PayloadSDK · C SDK & Platform Layer",
+      "version": "v1.7.2 / v1.7.3",
+      "language": "C / C++ / Assembly",
+      "metric": "libps5platform.a · 75 FW Offsets",
+      "firmware": "1.00–14.42",
+      "repo": "https://github.com/renan-marcel/PS5_PayloadSDK",
+      "docsUrl": "https://renan-marcel.github.io/PS5_PayloadSDK/",
+      "layer": {
+        "en": "Layer 1 · SDK & Platform",
+        "pt": "Camada 1 · SDK & Plataforma"
+      },
+      "role": {
+        "en": "Dynamic .sprx CRT, Direct-Memory Heap & POSIX Layer",
+        "pt": "CRT Dinâmico .sprx, Heap em Memória Direta & Camada POSIX"
+      },
+      "summary": {
+        "en": "Extends ps5-payload-dev/sdk with crt/kernel.c offsets through FW 14.42 and libps5platform.a: 8-thread dlmalloc direct-memory arenas, JIT exec/shm, POSIX libc shims, AGC/VideoOut bridges, and DualSense microphone capture.",
+        "pt": "Estende o ps5-payload-dev/sdk com offsets em crt/kernel.c até FW 14.42 e libps5platform.a: heap dlmalloc em memória direta com até 8 arenas por thread, exec/shm para JIT, shims libc POSIX, pontes AGC/VideoOut e captura de microfone DualSense."
+      },
+      "highlights": [
+        {
+          "en": "crt/kernel.c supports all 75 PS5 firmware point releases (FW 1.00–14.42)",
+          "pt": "crt/kernel.c cobre todas as 75 revisões de firmware do PS5 (FW 1.00–14.42)"
+        },
+        {
+          "en": "8-thread direct-memory heap eliminates lock contention during shader compilation",
+          "pt": "Heap em memória direta (8 threads) elimina contenção de lock ao compilar shaders"
+        },
+        {
+          "en": "Unified ps5_memory_info_query reports Direct & Flexible RAM cleanly",
+          "pt": "ps5_memory_info_query unificado reporta RAM Direta e Flexível em títulos e payloads"
+        },
+        {
+          "en": "Reproducible installation via setup-sdk.sh with SHA-256 digest checks",
+          "pt": "Instalação reproduzível via setup-sdk.sh com verificação de digest SHA-256"
+        }
+      ]
+    },
+    {
+      "id": "sdk-rust",
+      "group": "sdk",
+      "name": "PS5_PayloadSDK · Rust no_std Workspace & 195-Step Suite",
+      "version": "v1.7.2 / v1.7.3",
+      "language": "Rust no_std",
+      "metric": "25 Samples · 195/195 Pass",
+      "firmware": "1.00–14.42",
+      "repo": "https://github.com/renan-marcel/PS5_PayloadSDK/tree/main/rust",
+      "docsUrl": "https://renan-marcel.github.io/PS5_PayloadSDK/api/ps5_platform/",
+      "layer": {
+        "en": "Layer 1 · Rust Runtime",
+        "pt": "Camada 1 · Runtime Rust"
+      },
+      "role": {
+        "en": "ps5-platform + ps5-sys Crates, 25 Samples & PPSA99516 Suite",
+        "pt": "Crates ps5-platform + ps5-sys, 25 Exemplos & Suíte PPSA99516"
+      },
+      "summary": {
+        "en": "First-class Rust no_std workspace for PS5 payloads and native titles, shipping ps5-platform, ps5-sys, standalone/heap templates, 25 hardware examples, Rustdoc, and the prebuilt PPSA99516.zip + suite.elf 195-step hardware verification suite.",
+        "pt": "Workspace Rust no_std de primeira classe para payloads e títulos nativos do PS5, entregando ps5-platform, ps5-sys, templates com/sem allocator, 25 exemplos em hardware, Rustdoc e a suíte pré-compilada PPSA99516.zip + suite.elf de 195 passos."
+      },
+      "highlights": [
+        {
+          "en": "195/195 steps passed on PS5 FW 13.60 as native title PPSA99516",
+          "pt": "195/195 passos aprovados no PS5 FW 13.60 como título nativo PPSA99516"
+        },
+        {
+          "en": "189/189 payload steps passed via suite.elf (6 direct-memory checks reported N/A)",
+          "pt": "189/189 passos aprovados em payload via suite.elf (6 testes de memória direta N/A)"
+        },
+        {
+          "en": "Powers the entire PS5 MCP Suite Rust daemons and Vulkan Rust titles",
+          "pt": "Alimenta toda a PS5 MCP Suite em Rust e os títulos Vulkan em Rust"
+        },
+        {
+          "en": "Full Rustdoc API published online alongside release tarballs",
+          "pt": "Documentação Rustdoc completa publicada online junto das releases"
+        }
+      ]
+    },
+    {
+      "id": "vulkan-radv",
+      "group": "driver",
+      "name": "PS5_Vulkan · Native RADV (Vulkan 1.4) & ps5vk (1.1)",
+      "version": "Mesa 26.2.0",
+      "language": "C / C++ (Mesa + ACO + NIR)",
+      "metric": "1,569,390 CTS Pass · 0 Fail",
+      "firmware": "3.00–14.42",
+      "repo": "https://github.com/renan-marcel/PS5_Vulkan",
+      "docsUrl": "https://renan-marcel.github.io/PS5_Vulkan/",
+      "layer": {
+        "en": "Layer 2 · GPU Driver",
+        "pt": "Camada 2 · Driver GPU"
+      },
+      "role": {
+        "en": "PS5 RDNA2 Vulkan 1.4 Driver, Winsys & HDR10 VideoOut WSI",
+        "pt": "Driver Vulkan 1.4 para RDNA2 do PS5, Winsys & WSI VideoOut HDR10"
+      },
+      "summary": {
+        "en": "Builds Mesa 26.2.0 RADV with a dedicated PS5 winsys (sceAgcDriverSubmitDcb, CLFLUSHOPT, kick thread, exclusive on-disk shader cache) and VK_KHR_display VideoOut WSI supporting 4K 120Hz and HDR10 — plus ps5vk (Vulkan 1.1) as a fallback.",
+        "pt": "Compila o Mesa 26.2.0 RADV com winsys dedicado para PS5 (sceAgcDriverSubmitDcb, CLFLUSHOPT, kick thread, cache exclusivo de shaders em disco) e WSI VK_KHR_display no VideoOut com 4K 120Hz e HDR10 — além do ps5vk (Vulkan 1.1) como alternativa."
+      },
+      "highlights": [
+        {
+          "en": "Khronos Vulkan 1.4.6.2 CTS full-1 on console: 1,569,390 pass, 0 failures",
+          "pt": "Khronos Vulkan 1.4.6.2 CTS full-1 no console: 1.569.390 aprovados, 0 falhas"
+        },
+        {
+          "en": "Supports compute/transfer queues, mesh/task shaders, ray queries & RT pipelines",
+          "pt": "Suporta filas compute/transfer, mesh/task shaders, ray queries e pipelines RT"
+        },
+        {
+          "en": "Powers vkQuake (119.88 fps @ 120Hz), PS5 RetroArch (6 cores) & ProsperoEden (4K60)",
+          "pt": "Roda vkQuake (119,88 fps @ 120Hz), PS5 RetroArch (6 cores) e ProsperoEden (4K60)"
+        },
+        {
+          "en": "Optional threaded command recording (RADV_THREADED_RECORDING=1) CTS-gated",
+          "pt": "Gravação paralela de comandos opcional (RADV_THREADED_RECORDING=1) validada na CTS"
+        }
+      ]
+    },
+    {
+      "id": "vulkan-rust-ref",
+      "group": "driver",
+      "name": "PS5_Vulkan · Rust Reference 1.0.0 & Stress Benchmarks",
+      "version": "Rust Ref 1.0.0",
+      "language": "Rust no_std + C++ Control",
+      "metric": "256/256 Batch · 3,000 Frames",
+      "firmware": "3.00–14.42",
+      "repo": "https://github.com/renan-marcel/PS5_Vulkan/tree/main/docs/rust",
+      "docsUrl": "https://renan-marcel.github.io/PS5_Vulkan/#carga",
+      "layer": {
+        "en": "Layer 2 · Verification & Benchmarks",
+        "pt": "Camada 2 · Verificação & Benchmarks"
+      },
+      "role": {
+        "en": "Pure-Rust Vulkan Consumer, Lavapipe Readback & GPU Stress Suite",
+        "pt": "Consumidor Vulkan em Rust Puro, Readbacks Lavapipe & Bateria GPU"
+      },
+      "summary": {
+        "en": "Reproducible Rust Vulkan reference application and C++ control harness comparing RADV (Vulkan 1.4) and ps5vk (Vulkan 1.1) across 256 batch cases, 384 lavapipe-matched readbacks, 600-frame presentation, and 3,000-frame GPU timestamped stress profiles.",
+        "pt": "Aplicação de referência Vulkan em Rust e controle C++ comparando RADV (Vulkan 1.4) e ps5vk (Vulkan 1.1) em 256 casos de lote, 384 readbacks validados no lavapipe, apresentação de 600 frames e perfis de estresse de 3.000 frames com timestamps de GPU."
+      },
+      "highlights": [
+        {
+          "en": "256/256 batch cases + 384/384 readbacks matched against Linux lavapipe",
+          "pt": "256/256 casos em lote + 384/384 readbacks idênticos ao lavapipe no Linux"
+        },
+        {
+          "en": "Rust-only Vulkan presentation modes (radv-present-rust & ps5vk-present-rust)",
+          "pt": "Modos de apresentação Vulkan 100% em Rust (radv-present-rust e ps5vk-present-rust)"
+        },
+        {
+          "en": "3,000-frame graphics stress suite with interactive CSV/charts on GitHub Pages",
+          "pt": "Bateria gráfica de 3.000 frames com gráficos interativos e CSV no GitHub Pages"
+        },
+        {
+          "en": "Builds & validates on Linux without a PS5 via tools/rust-consumer.sh",
+          "pt": "Compila e valida no Linux sem console físico via tools/rust-consumer.sh"
+        }
+      ]
+    },
+    {
+      "id": "template-cpp-ui",
+      "group": "template",
+      "name": "PS5_VulkanTemplate · Title Generator, 16 C++ Samples & UI Kit",
+      "version": "v1.000.000 / 1.5.1",
+      "language": "C++20 / GLSL / Python",
+      "metric": "42/42 @ 119.9 fps · 21 UI Designs",
+      "firmware": "3.00–14.42",
+      "repo": "https://github.com/renan-marcel/PS5_VulkanTemplate",
+      "docsUrl": "https://renan-marcel.github.io/PS5_VulkanTemplate/",
+      "layer": {
+        "en": "Layer 3 · C++ Foundation & UI",
+        "pt": "Camada 3 · Fundação C++ & UI"
+      },
+      "role": {
+        "en": "new-title.py Generator, Sascha Willems Port, 30 Themes & 4 Agent Skills",
+        "pt": "Gerador new-title.py, Port Sascha Willems, 30 Temas & 4 Skills IA"
+      },
+      "summary": {
+        "en": "Everything required to ship a PS5 Vulkan homebrew in one command: foundation (pad, rumble, light bar, audio, 4K120, clean shell exit), 16 core Vulkan samples, PS5_VKHomebrewUI (21 designs, 30 themes, 99 widgets, 67 sounds), automated console test suite, and 4 AI agent skills.",
+        "pt": "Tudo para criar um homebrew Vulkan no PS5 em um comando: fundação (pad, rumble, light bar, áudio, 4K120, saída limpa), 16 exemplos Vulkan core, PS5_VKHomebrewUI (21 designs, 30 temas, 99 widgets, 67 sons), suíte de testes no console e 4 skills para agentes de IA."
+      },
+      "highlights": [
+        {
+          "en": "One command scaffolds a new PPSAxxxxx title (3D glTF starter or --ui <design>)",
+          "pt": "Um comando gera um novo título PPSAxxxxx (starter 3D glTF ou --ui <design>)"
+        },
+        {
+          "en": "42/42 programs passed on hardware at 119.9 fps @ 3840×2160 within 4.5/255 of PC",
+          "pt": "42/42 programas aprovados no console a 119,9 fps @ 3840×2160 dentro de 4,5/255 do PC"
+        },
+        {
+          "en": "21 complete UI designs & 30 themes (Acrylic, Brutal, Pixel, CRT, Material, etc.)",
+          "pt": "21 designs completos e 30 temas (Acrylic, Brutal, Pixel, CRT, Material, etc.)"
+        },
+        {
+          "en": "Includes 4 structured AI agent skills + 19 reference docs beside the code",
+          "pt": "Inclui 4 skills estruturadas para agentes de IA + 19 arquivos de referência"
+        }
+      ]
+    },
+    {
+      "id": "template-rust-rt",
+      "group": "template",
+      "name": "PS5_VulkanTemplate · Rust 51-Sample Title (Ray & Path Tracing)",
+      "version": "rust-v1.5.1",
+      "language": "Rust / GLSL / SPIR-V",
+      "metric": "51 Samples · 12 RT/PT · 8 Bench",
+      "firmware": "3.00–14.42",
+      "repo": "https://github.com/renan-marcel/PS5_VulkanTemplate/tree/main/rust",
+      "docsUrl": "https://renan-marcel.github.io/PS5_VulkanTemplate/",
+      "layer": {
+        "en": "Layer 3 · Rust Graphics & RT",
+        "pt": "Camada 3 · Gráficos Rust & RT"
+      },
+      "role": {
+        "en": "PPSA99230 Vulkan Rust Samples — Advanced Graphics, Ray Tracing & HW Tests",
+        "pt": "PPSA99230 Vulkan Rust Samples — Gráficos Avançados, Ray Tracing & Benchmarks"
+      },
+      "summary": {
+        "en": "Native Rust title (PPSA99230) rendering at 3840×2160 on RADV with all 16 core samples plus 15 advanced graphics demos (250k compute culling, water, SSR, volumetric light, temporal upscaling, orbital station), 12 ray/path tracing demos, and 8 hardware diagnostic benchmarks.",
+        "pt": "Título nativo em Rust (PPSA99230) renderizando em 3840×2160 no RADV com os 16 exemplos core mais 15 demos avançadas (250k compute culling, água, SSR, luz volumétrica, temporal upscaling, estação orbital), 12 demos de ray/path tracing e 8 benchmarks de hardware."
+      },
+      "highlights": [
+        {
+          "en": "12 Ray Tracing & Path Tracing samples: shadows, soft shadows, glass, GI, denoiser",
+          "pt": "12 exemplos de Ray Tracing e Path Tracing: sombras suaves, vidro, GI e denoiser"
+        },
+        {
+          "en": "15 Advanced 4K scenes: 250k LOD cull, water, terrain tessellation, cloth, skinning",
+          "pt": "15 cenas 4K avançadas: cull/LOD 250k, água, tesselação de terreno, tecido e skinning"
+        },
+        {
+          "en": "8 Hardware Benchmarks: memory stress, BCn compression, pipeline cache, frame pacing",
+          "pt": "8 benchmarks de hardware: stress de memória, compressão BCn, cache e frame pacing"
+        },
+        {
+          "en": "257 hardware runs validated on PS5 Fat FW 13.60 (248/249 refs within 1/255)",
+          "pt": "257 execuções validadas no PS5 Fat FW 13.60 (248/249 refs dentro de 1/255)"
+        }
+      ]
+    }
+  ]
+}

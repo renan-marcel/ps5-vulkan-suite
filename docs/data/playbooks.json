@@ -1,0 +1,346 @@
+{
+  "workflows": [
+    {
+      "id": "new-title-flow",
+      "badge": "01 · New Title in 1 Cmd",
+      "title": {
+        "en": "Scaffold, build, deploy & pixel-verify a brand-new PS5 Vulkan title",
+        "pt": "Criar, compilar, instalar e validar pixel a pixel um título Vulkan novo no PS5"
+      },
+      "subtitle": {
+        "en": "PS5_VulkanTemplate + PS5_Vulkan + PS5_PayloadSDK end-to-end title creation loop.",
+        "pt": "Ciclo completo de criação de título unindo PS5_VulkanTemplate + PS5_Vulkan + PS5_PayloadSDK."
+      },
+      "steps": [
+        {
+          "actor": "PS5_VulkanTemplate",
+          "tool": "new-title.py --ui neon",
+          "detail": {
+            "en": "Generates PPSAxxxxx manifest, 3D/UI starter, DualSense & shell lifecycle",
+            "pt": "Gera manifesto PPSAxxxxx, starter 3D/UI, controle DualSense e ciclo de saída"
+          }
+        },
+        {
+          "actor": "PS5_PayloadSDK + RADV",
+          "tool": "ps5/tools/build.sh",
+          "detail": {
+            "en": "Cross-compiles with prospero-clang, links libps5platform.a & Mesa RADV",
+            "pt": "Compila com prospero-clang e linka libps5platform.a + Mesa RADV"
+          }
+        },
+        {
+          "actor": "FTP + ShadowMountPlus",
+          "tool": "ps5/tools/deploy.sh",
+          "detail": {
+            "en": "Uploads eboot.bin, libc.prx, shaders & assets into /data/homebrew",
+            "pt": "Envia eboot.bin, libc.prx, shaders e assets para /data/homebrew"
+          }
+        },
+        {
+          "actor": "Real PS5 Console",
+          "tool": "ps5/tools/run.sh",
+          "detail": {
+            "en": "Runs 300 frames at 4K 120Hz, checks klog for faults, returns last frame",
+            "pt": "Executa 300 frames em 4K 120Hz, checa falhas no klog e traz o último frame"
+          }
+        },
+        {
+          "actor": "PC Reference Driver",
+          "tool": "host-reference.sh",
+          "detail": {
+            "en": "Compares console output against ANV/Lavapipe within 4.5/255 tolerance",
+            "pt": "Compara o frame do console contra ANV/Lavapipe (tolerância <= 4,5/255)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "frame-pipeline",
+      "badge": "02 · CPU → RDNA2 Frame",
+      "title": {
+        "en": "Inside a single 4K 120Hz frame on PS5 RADV",
+        "pt": "Por dentro de um único frame 4K 120Hz no RADV do PS5"
+      },
+      "subtitle": {
+        "en": "How Vulkan draw/ray-tracing commands reach AMD RDNA2 hardware and flip via VideoOut.",
+        "pt": "Como chamadas Vulkan de desenho e ray tracing chegam na GPU AMD RDNA2 e viram flip no VideoOut."
+      },
+      "steps": [
+        {
+          "actor": "C++ / Rust Title",
+          "tool": "vkCmdDraw / TraceRays",
+          "detail": {
+            "en": "Records graphics, mesh, compute, or ray-tracing commands using direct-mem heap",
+            "pt": "Grava comandos gráficos, mesh, compute ou ray tracing usando heap em memória direta"
+          }
+        },
+        {
+          "actor": "Mesa 26.2.0 RADV",
+          "tool": "ACO + NIR + Cache",
+          "detail": {
+            "en": "Compiles SPIR-V to GFX10.3 ISA (or hits exclusive on-disk radv-shader-cache)",
+            "pt": "Compila SPIR-V para ISA GFX10.3 (ou acerta o cache exclusivo radv-shader-cache)"
+          }
+        },
+        {
+          "actor": "PS5 Winsys",
+          "tool": "CLFLUSHOPT + Kick",
+          "detail": {
+            "en": "Flushes command stream efficiently and hands submission to dedicated kick thread",
+            "pt": "Faz flush eficiente da stream de comandos e delega submissão à kick thread"
+          }
+        },
+        {
+          "actor": "PS5_PayloadSDK (agc.h)",
+          "tool": "sceAgcDriverSubmitDcb",
+          "detail": {
+            "en": "Submits DCB to the PS5 RDNA2 GPU ring with sequence-number fence write",
+            "pt": "Submete o DCB no ring da GPU RDNA2 do PS5 com escrita de sequência para fence"
+          }
+        },
+        {
+          "actor": "VideoOut WSI",
+          "tool": "VK_KHR_display Flip",
+          "detail": {
+            "en": "Presents 3840×2160 HDR10/SDR swapchain image locked to 60 or 120Hz vblank",
+            "pt": "Apresenta a imagem 3840×2160 HDR10/SDR travada no vblank de 60 ou 120Hz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rust-vulkan-flow",
+      "badge": "03 · Rust Vulkan & RT",
+      "title": {
+        "en": "Zero-C++ Rust Vulkan 1.4 development & dual-driver validation",
+        "pt": "Desenvolvimento Vulkan 1.4 em Rust puro e validação nos dois drivers"
+      },
+      "subtitle": {
+        "en": "Cross-compile Rust no_std titles, verify readbacks on Linux lavapipe, and benchmark on PS5.",
+        "pt": "Compile títulos Rust no_std, valide readbacks no lavapipe Linux e meça no PS5."
+      },
+      "steps": [
+        {
+          "actor": "Rust Toolchain 1.91+",
+          "tool": "x86_64-unknown-freebsd",
+          "detail": {
+            "en": "Builds ps5-platform + Rust Vulkan crates with zero C++ rendering glue",
+            "pt": "Compila ps5-platform + crates Vulkan em Rust sem código de render em C++"
+          }
+        },
+        {
+          "actor": "Host Verification",
+          "tool": "tools/rust-consumer.sh",
+          "detail": {
+            "en": "Runs query & transfer suites against Linux lavapipe with SHA256SUMS",
+            "pt": "Executa testes de query e transfer contra lavapipe no Linux com SHA256SUMS"
+          }
+        },
+        {
+          "actor": "PS5 Batch Runner",
+          "tool": "PPSA99040 / PPSA99041",
+          "detail": {
+            "en": "Verifies 256/256 cases & 384 readbacks on both RADV (1.4) and ps5vk (1.1)",
+            "pt": "Valida 256/256 casos e 384 readbacks tanto no RADV (1.4) quanto no ps5vk (1.1)"
+          }
+        },
+        {
+          "actor": "Rust 51-Sample Title",
+          "tool": "PPSA99230 (4K60)",
+          "detail": {
+            "en": "Exercises 12 ray/path tracing scenes, 15 advanced effects & 8 HW benchmarks",
+            "pt": "Executa 12 cenas de ray/path tracing, 15 efeitos avançados e 8 benchmarks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-mcp-vulkan",
+      "badge": "04 · AI + MCP Suite",
+      "title": {
+        "en": "Autonomous AI graphics loop: Vulkan Stack + PS5 MCP Suite",
+        "pt": "Loop gráfico autônomo com IA: Stack Vulkan + PS5 MCP Suite"
+      },
+      "subtitle": {
+        "en": "Pair PS5_VulkanTemplate's 4 Agent Skills with the PS5 MCP Suite for closed-loop shader & engine dev.",
+        "pt": "Combine as 4 Agent Skills do PS5_VulkanTemplate com a PS5 MCP Suite para dev fechado de shaders e engines."
+      },
+      "steps": [
+        {
+          "actor": "AI Agent + Skills",
+          "tool": "ps5-shader-mcp",
+          "detail": {
+            "en": "Edits GLSL/WGSL shader, compiles & validates SPIR-V with reflection check",
+            "pt": "Edita shader GLSL/WGSL, compila e valida SPIR-V com reflexão automática"
+          }
+        },
+        {
+          "actor": "ps5launcher (:8744)",
+          "tool": "ps5_start_title",
+          "detail": {
+            "en": "Deploys updated title and boots it on real PS5 hardware automatically",
+            "pt": "Implanta o título atualizado e inicia automaticamente no PS5 real"
+          }
+        },
+        {
+          "actor": "ps5-screen + visual-diff",
+          "tool": "ps5_visual_check_golden",
+          "detail": {
+            "en": "Captures live 4K/1080p frame via AVCap2 and returns SSIM/PSNR heatmap",
+            "pt": "Captura frame ao vivo via AVCap2 e retorna heatmap de SSIM/PSNR"
+          }
+        },
+        {
+          "actor": "ps5-log + ps5-trace",
+          "tool": "ps5_crash_list + trace",
+          "detail": {
+            "en": "Confirms zero klog GPU faults and checks 60/120Hz frame-time p99",
+            "pt": "Confirma zero falhas GPU no klog e mede p99 de frame-time em 60/120Hz"
+          }
+        }
+      ]
+    }
+  ],
+  "playbooks": [
+    {
+      "id": "pb-new-title-3d",
+      "category": "title",
+      "kind": "cli",
+      "badge": "New Title & UI",
+      "duration": "~2 min",
+      "title": {
+        "en": "Generate a brand-new 3D glTF or UI-themed PS5 Vulkan title",
+        "pt": "Gerar um título Vulkan novo no PS5 (starter 3D glTF ou tema UI)"
+      },
+      "prompt": {
+        "en": "# 3D starter (glTF model + stick camera + ImGui settings)\npython3 ps5/tools/new-title.py ../PS5_MyGame --title-id PPSA99121 --name \"My Game\"\n\n# Or pick any of the 21 built-in UI designs (aurora, neon, dashboard, terminal...)\npython3 ps5/tools/new-title.py ../PS5_MyApp --title-id PPSA99122 --name \"My App\" --ui neon\n\ncd ../PS5_MyGame\nps5/tools/build.sh && ps5/tools/deploy.sh && ps5/tools/run.sh",
+        "pt": "# Starter 3D (modelo glTF + câmera nos analógicos + janela ImGui)\npython3 ps5/tools/new-title.py ../PS5_MyGame --title-id PPSA99121 --name \"My Game\"\n\n# Ou escolha qualquer um dos 21 designs de UI (aurora, neon, dashboard, terminal...)\npython3 ps5/tools/new-title.py ../PS5_MyApp --title-id PPSA99122 --name \"My App\" --ui neon\n\ncd ../PS5_MyGame\nps5/tools/build.sh && ps5/tools/deploy.sh && ps5/tools/run.sh"
+      },
+      "tools": ["new-title.py", "build.sh", "deploy.sh", "run.sh"],
+      "output": "[build] Linked eboot.bin against RADV release + libps5platform.a\n[run]   PPSA99121: 300 frames @ 3840x2160 · 119.9 fps · klog clean\n[diff]  Max channel delta vs host ref: 1.8 / 255 -> PASS"
+    },
+    {
+      "id": "pb-rust-samples",
+      "category": "rust",
+      "kind": "cli",
+      "badge": "Rust & Ray Tracing",
+      "duration": "~3 min",
+      "title": {
+        "en": "Run the 51-sample Rust Vulkan title (Ray Tracing, Path Tracing & HW Benchmarks)",
+        "pt": "Executar o título Rust com 51 exemplos (Ray Tracing, Path Tracing e Benchmarks)"
+      },
+      "prompt": {
+        "en": "# Download prebuilt Vulkan Rust Samples (PPSA99230) from latest release\ngh release download rust-v1.5.1 -R renan-marcel/PS5_VulkanTemplate\n\n# Or build from source inside PS5_VulkanTemplate/rust\ncd PS5_VulkanTemplate/rust\ncargo check --workspace\n# Navigate in-title: Page 1 (16 Core) · Page 2 (15 Advanced) · Page 3 (12 RT/PT + 8 HW Bench)",
+        "pt": "# Baixar o título pré-compilado Vulkan Rust Samples (PPSA99230) da última release\ngh release download rust-v1.5.1 -R renan-marcel/PS5_VulkanTemplate\n\n# Ou compilar do fonte em PS5_VulkanTemplate/rust\ncd PS5_VulkanTemplate/rust\ncargo check --workspace\n# No console: Página 1 (16 Core) · Página 2 (15 Avançados) · Página 3 (12 RT/PT + 8 Bench)"
+      },
+      "tools": ["PS5_VulkanTemplate/rust", "PPSA99230", "RADV 1.4", "Ray Tracing"],
+      "output": "PS5 Fat FW 13.60 validation (rust-v1.5.1):\n  257 runs @ 3840x2160 · 59.94 Hz locked\n  248 / 249 reference frames within 1 / 255 · 18 / 18 checks PASS"
+    },
+    {
+      "id": "pb-sdk-195",
+      "category": "rust",
+      "kind": "cli",
+      "badge": "Rust & Ray Tracing",
+      "duration": "~2 min",
+      "title": {
+        "en": "Verify PS5_PayloadSDK Rust no_std & 195-step hardware suite (FW 1.00–14.42)",
+        "pt": "Validar o PS5_PayloadSDK Rust no_std e a suíte de 195 passos (FW 1.00–14.42)"
+      },
+      "prompt": {
+        "en": "# Install pinned SDK fork + platform layer\nbash PS5_PayloadSDK/platform/tools/setup-sdk.sh /opt/ps5-payload-sdk HEAD /tmp/sdk-cache\n\n# Run host unit tests for libps5platform.a\nmake -C PS5_PayloadSDK/platform test\n\n# Or deploy the prebuilt 195-step native title (PPSA99516.zip) & suite.elf\ngh release download v1.7.2 -R renan-marcel/PS5_PayloadSDK",
+        "pt": "# Instalar o fork do SDK + camada de plataforma\nbash PS5_PayloadSDK/platform/tools/setup-sdk.sh /opt/ps5-payload-sdk HEAD /tmp/sdk-cache\n\n# Rodar os testes unitários de host da libps5platform.a\nmake -C PS5_PayloadSDK/platform test\n\n# Ou baixar a suíte pré-compilada de 195 passos (PPSA99516.zip) + suite.elf\ngh release download v1.7.2 -R renan-marcel/PS5_PayloadSDK"
+      },
+      "tools": ["setup-sdk.sh", "libps5platform.a", "PPSA99516", "suite.elf"],
+      "output": "PPSA99516 (native title, FW 13.60): 195 / 195 PASS\nsuite.elf (payload, FW 13.60):      189 / 189 PASS (6 direct-mem N/A)\nCRT kernel offsets active:          FW 1.00 .. 14.42"
+    },
+    {
+      "id": "pb-driver-lavapipe",
+      "category": "driver",
+      "kind": "cli",
+      "badge": "Driver & CTS",
+      "duration": "~4 min",
+      "title": {
+        "en": "Validate the PS5_Vulkan Rust Reference 1.0.0 on Linux without a console",
+        "pt": "Validar a Referência Rust 1.0.0 do PS5_Vulkan no Linux sem console"
+      },
+      "prompt": {
+        "en": "rustup target add --toolchain 1.91.1 x86_64-unknown-freebsd\ngit clone https://github.com/renan-marcel/PS5_Vulkan.git\ngit clone https://github.com/renan-marcel/PS5_Mesa.git\ncd PS5_Vulkan\nbash tools/rust-consumer.sh /tmp/vkr-kit \"$PWD/../PS5_Mesa/include\"\n(cd /tmp/vkr-kit/build && sha256sum -c SHA256SUMS)",
+        "pt": "rustup target add --toolchain 1.91.1 x86_64-unknown-freebsd\ngit clone https://github.com/renan-marcel/PS5_Vulkan.git\ngit clone https://github.com/renan-marcel/PS5_Mesa.git\ncd PS5_Vulkan\nbash tools/rust-consumer.sh /tmp/vkr-kit \"$PWD/../PS5_Mesa/include\"\n(cd /tmp/vkr-kit/build && sha256sum -c SHA256SUMS)"
+      },
+      "tools": ["rust-consumer.sh", "Lavapipe ICD", "SHA256SUMS", "rust_metrics.py"],
+      "output": "build/query.log:    result=OK\nbuild/transfer.log: result=OK\nPS5 Console ref:    RADV 256/256 + ps5vk 256/256 · 384/384 readbacks matched"
+    },
+    {
+      "id": "pb-driver-radv-build",
+      "category": "driver",
+      "kind": "cli",
+      "badge": "Driver & CTS",
+      "duration": "~15 min",
+      "title": {
+        "en": "Build Mesa 26.2.0 RADV (debug for CTS or release for shipping titles)",
+        "pt": "Compilar o Mesa 26.2.0 RADV (debug para CTS ou release para títulos)"
+      },
+      "prompt": {
+        "en": "cd PS5_Vulkan\ntools/setup-native-dependencies.sh   # installs pinned PS5_PayloadSDK\ntools/build-radv.sh                  # assertions ON (smoke test & Khronos CTS)\ntools/build-radv.sh release          # optimized release archive for titles\n\n# Compare a console run against the 1.0.0 baseline manifest\npython3 tools/rust_metrics.py vulkan-init.txt --baseline docs/rust/RUST_1_0_0_MANIFEST.json",
+        "pt": "cd PS5_Vulkan\ntools/setup-native-dependencies.sh   # instala o PS5_PayloadSDK fixado\ntools/build-radv.sh                  # assertions ON (smoke test e Khronos CTS)\ntools/build-radv.sh release          # build release otimizado para títulos\n\n# Comparar medições do console contra o manifesto base 1.0.0\npython3 tools/rust_metrics.py vulkan-init.txt --baseline docs/rust/RUST_1_0_0_MANIFEST.json"
+      },
+      "tools": ["setup-native-dependencies.sh", "build-radv.sh", "Khronos CTS 1.4.6.2"],
+      "output": "RADV (Mesa 26.2.0, -Dradv-winsys=ps5): Vulkan 1.4 ready\nKhronos CTS full-1: 1,569,390 PASS · 0 FAIL · exclusive radv-shader-cache"
+    },
+    {
+      "id": "pb-ai-agent-vulkan",
+      "category": "ai",
+      "kind": "prompt",
+      "badge": "AI Agent + MCP",
+      "duration": "~2 min",
+      "title": {
+        "en": "AI Prompt: add a new Vulkan shader effect & verify pixel-perfect on PS5",
+        "pt": "Prompt IA: criar um novo efeito Vulkan e validar pixel a pixel no PS5"
+      },
+      "prompt": {
+        "en": "Using the ps5-homebrew and ps5-console skills from PS5_VulkanTemplate, create a new Rust Vulkan sample inside PPSA99230 that renders a Fresnel rim-lit PBR sphere with a compute bloom pass. Compile and validate the SPIR-V shaders with ps5-shader-mcp, deploy and launch PPSA99230 via ps5launcher, navigate to the new sample with ps5-input-mcp, capture a 4K screenshot with ps5-screen-mcp, verify SSIM against our host lavapipe render with ps5-visual-diff-mcp, and confirm zero GPU faults in ps5-log-mcp.",
+        "pt": "Usando as skills ps5-homebrew e ps5-console do PS5_VulkanTemplate, crie um novo exemplo Vulkan em Rust dentro do PPSA99230 renderizando uma esfera PBR com Fresnel e bloom por compute shader. Compile e valide os shaders SPIR-V com ps5-shader-mcp, implante e inicie o PPSA99230 via ps5launcher, navegue até o novo exemplo com ps5-input-mcp, tire uma captura 4K com ps5-screen-mcp, compare o SSIM contra o lavapipe via ps5-visual-diff-mcp e confirme zero falhas GPU no ps5-log-mcp."
+      },
+      "tools": ["ps5-homebrew skill", "ps5-shader-mcp", "ps5launcher", "ps5-screen-mcp", "ps5-visual-diff-mcp", "ps5-log-mcp"],
+      "output": "SPIR-V spirv-val: OK · RADV pipeline compiled in 14ms (cached)\nConsole frame @ 3840x2160: SSIM 0.996 vs lavapipe · 0 klog GPU faults"
+    }
+  ],
+  "quickstart": [
+    {
+      "id": "title",
+      "label": "Create New Title (C++ / UI)",
+      "note": {
+        "en": "Bootstrap the full stack once on Linux, then generate, build, deploy, and verify a new PS5 Vulkan title.",
+        "pt": "Faça o bootstrap da stack uma vez no Linux e depois gere, compile, envie e valide um título Vulkan novo."
+      },
+      "code": "git clone https://github.com/renan-marcel/PS5_VulkanTemplate.git\ncd PS5_VulkanTemplate\nps5/tools/bootstrap.sh --check\nps5/tools/bootstrap.sh\nprintf 'PS5_HOST=<PS5_IP>\\n' >> ../PS5_Vulkan/.env\n\n# Generate your own title (3D glTF starter or --ui <design>)\npython3 ps5/tools/new-title.py ../PS5_MyGame --title-id PPSA99121 --name \"My Game\"\ncd ../PS5_MyGame\nps5/tools/build.sh && ps5/tools/deploy.sh && ps5/tools/run.sh"
+    },
+    {
+      "id": "rust",
+      "label": "Rust 51-Sample Title",
+      "note": {
+        "en": "Install the prebuilt PPSA99230 Vulkan Rust Samples title or inspect the 51 Rust samples (incl. 12 Ray/Path Tracing demos).",
+        "pt": "Baixe o título pré-compilado PPSA99230 Vulkan Rust Samples ou explore os 51 exemplos em Rust (incl. 12 de Ray/Path Tracing)."
+      },
+      "code": "# Download ready-to-copy PPSA99230 + PPSA99130 titles\ngh release download rust-v1.5.1 -R renan-marcel/PS5_VulkanTemplate\n\n# Copy folder to /data/homebrew/PPSA99230 on PS5 via FTP (port 2121)\n# Mount with ShadowMountPlus and launch from PS5 Home Screen!\n\n# Link AI agent skills into Claude Code / Codex\nfor skill in ps5-homebrew ps5-console ps5-porting ps5-release; do\n  ln -sfn \"$PWD/skills/$skill\" ~/.claude/skills/$skill\ndone"
+    },
+    {
+      "id": "sdk",
+      "label": "Install PS5_PayloadSDK",
+      "note": {
+        "en": "Install the C/C++/Rust PS5_PayloadSDK fork with FW 1.00–14.42 CRT kernel offsets and libps5platform.a.",
+        "pt": "Instale o fork C/C++/Rust do PS5_PayloadSDK com offsets CRT para FW 1.00–14.42 e libps5platform.a."
+      },
+      "code": "git clone https://github.com/renan-marcel/PS5_PayloadSDK.git\ncd PS5_PayloadSDK\nbash platform/tools/setup-sdk.sh /opt/ps5-payload-sdk HEAD /tmp/sdk-cache\nexport PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk\n\n# Build a C payload or Rust no_std sample\nmake -C samples/hello_world\nrustup target add x86_64-unknown-freebsd\ncargo build --manifest-path rust/hello-rust/Cargo.toml --release --target x86_64-unknown-freebsd"
+    },
+    {
+      "id": "radv",
+      "label": "Build RADV (PS5_Vulkan)",
+      "note": {
+        "en": "Build Mesa 26.2.0 RADV (Vulkan 1.4) for PS5 or run the Rust Reference 1.0.0 suite on Linux lavapipe.",
+        "pt": "Compile o Mesa 26.2.0 RADV (Vulkan 1.4) para PS5 ou execute a Referência Rust 1.0.0 no lavapipe Linux."
+      },
+      "code": "git clone https://github.com/renan-marcel/PS5_Vulkan.git\ncd PS5_Vulkan\ntools/setup-native-dependencies.sh\ntools/build-radv.sh release\n\n# Optional: run Rust Reference 1.0.0 on Linux without a PS5\ngit clone https://github.com/renan-marcel/PS5_Mesa.git ../PS5_Mesa\nbash tools/rust-consumer.sh /tmp/vkr-kit \"$PWD/../PS5_Mesa/include\""
+    }
+  ]
+}
